@@ -1,0 +1,92 @@
+.steps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+/* Connector between markers, drawn on every item after the first. */
+.item + .item::before {
+  content: '';
+  width: clamp(0.75rem, 2vw, 1.5rem);
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-line);
+  transition: background-color var(--dur-fade) var(--ease-out);
+}
+
+.item[data-state='done'] + .item::before,
+.item[data-state='current'] + .item::before {
+  background-color: var(--theme-accent);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-muted);
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-round);
+  background-color: var(--color-field);
+  color: var(--color-muted);
+  transition:
+    background-color var(--dur-fade) var(--ease-out),
+    color var(--dur-fade) var(--ease-out);
+}
+
+.item[data-state='done'] .marker {
+  background-color: var(--theme-surface);
+  color: var(--theme-accent);
+}
+
+.item[data-state='current'] .marker {
+  background-color: var(--theme-accent);
+  color: var(--color-white);
+}
+
+.label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.item[data-state='current'] .label {
+  color: var(--color-ink);
+}
+
+/* Markers alone carry the flow once the dialog gets narrow. */
+@media (max-width: 34rem) {
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

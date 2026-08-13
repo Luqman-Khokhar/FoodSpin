@@ -1,0 +1,23 @@
+.plate {
+  position: relative;
+  display: block;
+  width: var(--plate-d, 100px);
+  height: var(--plate-d, 100px);
+  border-radius: var(--radius-round);
+  background-color: var(--color-plate);
+  box-shadow: var(--shadow-plate), var(--shadow-plate-rim);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.image {
+  position: absolute;
+  left: var(--plate-img-x);
+  top: var(--plate-img-y);
+  width: var(--plate-img-w);
+  height: var(--plate-img-h);
+  max-width: none;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}

@@ -1,0 +1,66 @@
+.header {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(var(--space-sm), 3vw, var(--space-lg));
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-size: var(--fs-logo);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  color: var(--color-ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2.4vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart {
+  flex-shrink: 0;
+}
+
+/* Short viewports give their height to the wheel, not to the chrome. */
+@media (max-height: 760px) {
+  .header {
+    padding-block: clamp(var(--space-2xs), 1.8svh, var(--space-md));
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .navList {
+    justify-content: flex-start;
+  }
+}

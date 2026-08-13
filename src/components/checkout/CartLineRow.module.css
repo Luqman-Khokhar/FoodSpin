@@ -1,0 +1,77 @@
+.row {
+  --line-plate-d: calc(var(--row-h) - var(--space-2xs));
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--row-h);
+  padding: var(--space-3xs) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+/* Line plates are decorative — drop the heavy hub shadow. */
+.plate {
+  box-shadow: none;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  line-height: 1.25;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.unit {
+  font-size: var(--fs-label);
+  color: var(--color-muted);
+}
+
+.amount {
+  min-width: 3.5rem;
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.remove {
+  padding: var(--space-3xs);
+  font-size: var(--fs-label);
+  color: var(--color-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.remove:hover {
+  color: var(--color-danger);
+}
+
+/* Narrow dialog: the plate goes, every control stays reachable. */
+@media (max-width: 34rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+
+  .plate {
+    display: none;
+  }
+
+  .unit {
+    display: none;
+  }
+}

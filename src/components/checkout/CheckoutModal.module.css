@@ -1,0 +1,94 @@
+.dialog {
+  width: min(56rem, 100%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.body {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Step content on the left, running totals on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  align-items: stretch;
+  gap: clamp(var(--space-md), 3vw, var(--space-lg));
+  height: 100%;
+  min-height: 0;
+}
+
+.panel {
+  min-width: 0;
+  min-height: 0;
+}
+
+.summary {
+  align-self: start;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.totalLabel {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.compactOnly {
+  display: none;
+}
+
+/* Totals fold under the panel before the dialog runs out of width. */
+@media (max-width: 46rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--space-2xs);
+  }
+
+  /**
+   * Only the order step has the room for the breakdown once stacked. The forms
+   * need every pixel to stay on one screen, so their total moves to the footer.
+   */
+  .split:not([data-step='cart']) .summary {
+    display: none;
+  }
+
+  .compactOnly {
+    display: flex;
+  }
+
+  .compactOnly .totalLabel {
+    display: none;
+  }
+
+  .roomyOnly {
+    display: none;
+  }
+}

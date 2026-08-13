@@ -1,0 +1,166 @@
+/**
+ * Design tokens extracted from Figma — "foodSpin interaction"
+ * (file 4pXrAZ1J7u6FI73jUZKQJl, frames "1" #5:22, "2" #5:581, "3" #55:0)
+ *
+ * Every raw value below comes from the Figma document. Components must never
+ * hardcode colours, type sizes, radii, shadows or wheel geometry — always var().
+ */
+
+:root {
+  /* ---------------------------------------------------------------- colour */
+  --color-white: #ffffff;
+  --color-ink: #333333; /* body + heading text */
+  --color-ink-strong: #000000; /* "Watch the Video" */
+  --color-icon: #090909; /* cart glyph */
+  --color-plate: #c4c4c4; /* plate placeholder behind photography */
+  --color-ring: #e87f1e; /* dashed orbit stroke */
+
+  --color-accent-orange: #ff922c;
+  --color-accent-green: #54bf29;
+  --color-surface-orange: #ffeede;
+  --color-surface-green: #eaffe2;
+  --color-glow-orange: #f4e2d1; /* button drop shadow, orange dish */
+  --color-glow-green: #dbf4d1; /* button drop shadow, green dish */
+
+  /* Active dish theme. Overridden by [data-accent] below. */
+  --theme-accent: var(--color-accent-orange);
+  --theme-surface: var(--color-surface-orange);
+  --theme-glow: var(--color-glow-orange);
+
+  /* ------------------------------------------------------------ typography */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --fs-price: clamp(2rem, 1.42rem + 1.6vw, 2.75rem); /* 44px */
+  --fs-title: clamp(1.625rem, 1.24rem + 1.35vw, 2.25rem); /* 36px */
+  --fs-logo: clamp(1rem, 0.96rem + 0.25vw, 1.125rem); /* 18px */
+  --fs-nav: 0.875rem; /* 14px */
+  --fs-body: 0.8125rem; /* 13px */
+  --fs-action: 0.8125rem; /* 13px, ORDER NOW */
+
+  --lh-title: 1.39; /* 50 / 36 */
+  --lh-body: 1.55;
+  --lh-tight: 1.2;
+  --tracking-action: 0.02em;
+
+  /* --------------------------------------------------------------- spacing */
+  --space-3xs: 0.25rem; /* 4 */
+  --space-2xs: 0.5rem; /* 8 */
+  --space-xs: 0.75rem; /* 12 */
+  --space-sm: 1rem; /* 16 */
+  --space-md: 1.5rem; /* 24 */
+  --space-lg: 2rem; /* 32 */
+  --space-xl: 3rem; /* 48 */
+  --space-2xl: 4rem; /* 64 */
+
+  /* page gutter: 100px at the 1280px artboard */
+  --gutter: clamp(1.25rem, 7.8vw, 6.25rem);
+  --shell-max: 1080px; /* 1280 - 2 * 100 */
+
+  /* ---------------------------------------------------------------- radius */
+  --radius-pill: 69px;
+  --radius-round: 50%;
+
+  /* --------------------------------------------------------------- shadows */
+  --shadow-plate: 0 20.5px 40.3px rgba(0, 0, 0, 0.11);
+  --shadow-plate-rim: 0 3.36px 3.36px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 20px 40px var(--theme-glow);
+
+  /* ---------------------------------------------------- wheel geometry -----
+   * Ratios are taken straight from the artboard so the whole composition can
+   * be driven by a single length (--wheel-d = dashed orbit diameter, 560px).
+   *   backdrop circle 1177 / 560, featured plate 289 / 560, orbit dish 100 / 560
+   */
+  --wheel-d: clamp(15rem, 44vw, 35rem);
+  --wheel-backdrop-ratio: 2.1018;
+  --wheel-featured-ratio: 0.5161;
+  --wheel-dish-ratio: 0.1786;
+  --wheel-step: 36deg; /* 360 / 10 orbit slots */
+  --wheel-controls-ratio: 0.1875; /* arrows sit 105px below the hub */
+  /* Only the upper arc of the orbit is ever visible, so the stage reserves
+     less height than the orbit diameter and lets the disc bleed upwards. */
+  --wheel-stage-ratio: 0.66;
+
+  /* ------------------------------------------------- checkout surfaces -----
+   * Not in the artboard: the file only contains the landing screen. These are
+   * derived from it — ink at low alpha for rules and secondary copy, the plate
+   * shadow language for the dialog, and heights measured in svh so the whole
+   * flow stays on one screen and never scrolls.
+   */
+  --color-line: rgba(51, 51, 51, 0.14);
+  --color-muted: rgba(51, 51, 51, 0.62);
+  --color-field: rgba(51, 51, 51, 0.04);
+  --color-danger: #d1341c;
+
+  --fs-heading: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --fs-label: 0.6875rem; /* 11px, uppercase field labels */
+
+  --radius-card: 28px;
+  --radius-field: 14px;
+
+  --modal-h: min(88svh, 41rem);
+  --modal-pad: clamp(var(--space-sm), 3.2svh, var(--space-lg));
+  --modal-gap: clamp(var(--space-2xs), 2.4svh, var(--space-md));
+  /* Line-item / control row height, the unit the panels are measured in. */
+  --row-h: clamp(2.5rem, 7.2svh, 3.25rem);
+
+  /* ---------------------------------------------------------------- motion */
+  --dur-fast: 180ms;
+  --dur-fade: 350ms;
+  --dur-spin: 750ms;
+  --dur-reveal: 700ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spin: cubic-bezier(0.33, 0.02, 0.16, 1);
+}
+
+[data-accent='orange'] {
+  --theme-accent: var(--color-accent-orange);
+  --theme-surface: var(--color-surface-orange);
+  --theme-glow: var(--color-glow-orange);
+}
+
+[data-accent='green'] {
+  --theme-accent: var(--color-accent-green);
+  --theme-surface: var(--color-surface-green);
+  --theme-glow: var(--color-glow-green);
+}
+
+/**
+ * Small screens buy the dialog more of the viewport instead of shrinking its
+ * contents — the flow has to stay on one screen without ever scrolling.
+ */
+@media (max-width: 46rem) {
+  :root {
+    --modal-h: min(94svh, 45rem);
+    --modal-pad: var(--space-sm);
+  }
+}
+
+@media (max-width: 34rem) {
+  :root {
+    --row-h: clamp(2.25rem, 6svh, 2.75rem);
+  }
+}
+
+/* Short windows: the dialog takes the height back from its own padding. */
+@media (max-height: 700px) {
+  :root {
+    --modal-h: min(94svh, 41rem);
+    --modal-pad: var(--space-sm);
+    --modal-gap: var(--space-2xs);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-fade: 1ms;
+    --dur-spin: 1ms;
+    --dur-reveal: 1ms;
+  }
+}

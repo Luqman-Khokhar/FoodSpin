@@ -1,0 +1,80 @@
+/* Backdrop disc — the artboard masks the orbit with it, so the lower half of
+   the ring is hidden and dishes appear to rise out of the surface. */
+.backdrop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--wheel-d) * var(--wheel-backdrop-ratio));
+  height: calc(var(--wheel-d) * var(--wheel-backdrop-ratio));
+  transform: translate(-50%, -100%);
+  border-radius: var(--radius-round);
+  background-color: var(--theme-surface);
+  overflow: hidden;
+  transition: background-color var(--dur-spin) var(--ease-out);
+}
+
+/* The orbit is centred on the bottom point of the backdrop disc. */
+.ring {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--wheel-d);
+  height: var(--wheel-d);
+  transform: translate(-50%, 50%) rotate(var(--spin, 0deg));
+  transition: transform var(--dur-spin) var(--ease-spin);
+  touch-action: none;
+  cursor: grab;
+}
+
+.ring[data-dragging='true'] {
+  transition: none;
+  cursor: grabbing;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--wheel-d) * var(--wheel-dish-ratio));
+  height: calc(var(--wheel-d) * var(--wheel-dish-ratio));
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  transform: translate(-50%, -50%) rotate(var(--slot-angle))
+    translateY(calc(var(--wheel-d) / -2));
+}
+
+/* Counter-rotates the plate so the photography always stays upright. */
+.slotInner {
+  display: block;
+  --plate-d: calc(var(--wheel-d) * var(--wheel-dish-ratio));
+  transform: rotate(calc(-1 * (var(--slot-angle) + var(--spin, 0deg))));
+  transition:
+    transform var(--dur-spin) var(--ease-spin),
+    filter var(--dur-fade) var(--ease-out);
+  filter: saturate(0.85);
+}
+
+.ring[data-dragging='true'] .slotInner {
+  transition: filter var(--dur-fade) var(--ease-out);
+}
+
+.slot:hover .slotInner {
+  filter: saturate(1);
+}
+
+.slotInner[data-active='true'] {
+  transform: rotate(calc(-1 * (var(--slot-angle) + var(--spin, 0deg))))
+    scale(1.22);
+  filter: saturate(1);
+}

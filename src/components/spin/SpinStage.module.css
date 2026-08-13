@@ -1,0 +1,16 @@
+.stage {
+  position: relative;
+  width: var(--wheel-d);
+  height: calc(var(--wheel-d) * var(--wheel-stage-ratio));
+  margin-inline: auto;
+  flex-shrink: 0;
+}
+
+/* Announced to screen readers instead of the decorative plates. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

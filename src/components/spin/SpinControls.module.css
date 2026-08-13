@@ -1,0 +1,29 @@
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + var(--wheel-d) * var(--wheel-controls-ratio));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.controls > * {
+  pointer-events: auto;
+}
+
+.prev {
+  margin-left: -20px;
+}
+
+.next {
+  margin-right: -20px;
+}
+
+@media (max-width: 600px) {
+  .prev,
+  .next {
+    margin: 0;
+  }
+}

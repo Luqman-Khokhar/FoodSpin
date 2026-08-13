@@ -1,0 +1,25 @@
+.featured {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--wheel-d) * var(--wheel-featured-ratio));
+  height: calc(var(--wheel-d) * var(--wheel-featured-ratio));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  --plate-d: 100%;
+  opacity: 0;
+  transform: scale(0.82) rotate(-14deg);
+  transition:
+    opacity var(--dur-fade) var(--ease-out),
+    transform var(--dur-spin) var(--ease-spin);
+}
+
+.layer[data-active='true'] {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}

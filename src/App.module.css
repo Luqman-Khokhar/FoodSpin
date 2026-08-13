@@ -1,0 +1,12 @@
+.app {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.main {
+  display: flex;
+  min-width: 0;
+}
